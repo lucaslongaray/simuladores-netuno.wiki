@@ -3,8 +3,8 @@
 Este pacote contém o conjunto de simuladores robóticos subaquáticos utilizados no projeto Netuno - NAUTEC (C3-FURG). Foi realizado a integração dos simuladores [UWSim](http://www.irs.uji.es/uwsim/), [UUV Simulator](https://github.com/uuvsimulator/uuv_simulator/wiki) ([Gazebo](http://gazebosim.org/)) e o simulador de sonar [GPU Sonar Simulator](https://github.com/romulogcerqueira/sonar_simulation-buildconf). Desenvolvido no Ubuntu 14 com [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu), pode ou não funcionar com Ubuntu 16.
 
 Este conjunto foi desenvolvido para se obter:
-* Simulação física realista do robô na água
-* Simulação óptica realista do ambiente subaquático
+* Simulação física realista do robô na água (Gazebo)
+* Simulação óptica realista do ambiente subaquático (UWSim)
 
 Bem como a simulação dos sensores:
 * Sonar FLS
@@ -29,7 +29,42 @@ Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucasl
 O pacote _gpu_sonar_simulator_ pode exigir o pacote qt-build do ROS. Para resolver este problema, certifique-se de instalar o pacote [qt-Ros](https://github.com/stonier/qt_ros) no seu _workspace_.
 
 ## Instalação dos cenários
+É necessário instalar os arquivos de cenários em diretórios específicos para cada simulador, pois cada simulador simula o seu próprio ambiente com cenários iguais. Os cenários podem ser copiados manualmente para os devidos destinos ou, também pode-se modificar o _CMakeList.txt_ de cada pacote para que os arquivos sejam copiados automaticamente.
 
-...
+### UWSim
+Devem ser copiados os arquivos da pasta `underwater_vehicle_dynamics/data` para o diretório `~/.uwsim/data`, o qual contém os arquivos de cenas a serem carregadas no UWSim.
+
+### Gazebo (UUV Simulator)
+O arquivo `uuv_simulator/uuv_descriptions/worlds/yacht-scene.world` referente ao cenário do Gazebo, precisa ser copiado para `/usr/share/gazebo-7/worlds` (o nome da pasta pode variar de acordo com a versão do Gazebo instalada). Este cenário carrega os modelos `uuv_simulator/uuv_descriptions/world_models/yacht_ocean` e `uuv_simulator/uuv_descriptions/world_models/yacht_scene` que precisam ser copiados para o diretório `~/.gazebo/models`.
 
 ## **Exemplo de uso**
+
+### Para controle manual do robô com um _joystick_
+
+Inicie o **Gazebo** com o cenário **Yacht** inserindo a seguinte linha de comando no terminal:
+
+`roslaunch uuv_descriptions yacht.launch`
+
+Em outra aba do terminal, carregue o robô **RexROV** para o ambiente:
+
+`roslaunch uuv_gazebo rexrov_manipulation.launch`
+
+A partir deste momento, caso seja de interesse, podem ser inicializados os simuladores UWSim e de Sonar.
+
+Para inicializar o **UWSim**, em uma nova aba insira a linha de comando:
+
+`roslaunch underwater_vehicle_dynamics UWSim_g500_dynamics.launch`
+
+Para inicializar o **simulador de sonar**, insira a linha de comando:
+
+`roslaunch gpu_sonar_simulation gpu_sonar_simulation`
+
+### Para controle automático do robô
+
+Inicie o Gazebo e o robô com o comando:
+
+`roslaunch uuv_tutorials dp_controller_demo.launch`
+
+Este comando irá iniciar o simulador com o robô, e o controla automaticamente ao carregar o arquivo `uuv_simulator/uuv_control/uuv_control_utils/launch/send_yacht_waypoints.launch` configurado com uma série de pontos definidos por `uuv_simulator/uuv_control/uuv_control_utils/config/yacht_waypoints.yaml` 
+
+Os simuladores UWSim e de sonar podem ser iniciados da mesma forma explicada anteriormente. 
