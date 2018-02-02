@@ -19,7 +19,7 @@ Bem como a simulação dos sensores:
 
 Primeiramente, siga as instruções na página de instalação do [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu) para o Ubuntu 14.04 LTS, ou [ROS Kinetic](http://wiki.ros.org/kinetic/Installation) para o Ubuntu 16.04 LTS. É recomendado a instalação completa para _desktop_.
 
-Após a instalação, certifique-se de [configurar seu ambiente ROS](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment) e criar seu ROS _Workspace_.
+Após a instalação, certifique-se de [configurar seu ambiente ROS e criar seu ROS _Workspace_](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment).
 
 Os próximos passos são instalar UWSim e UUV Simulator.
 
@@ -29,9 +29,9 @@ Os próximos passos são instalar UWSim e UUV Simulator.
 
 ### UWSim no Ubuntu 16 (ROS Kinetic)
 
-Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_.
+Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_. Siga os comandos abaixo para realizar a instalação do UWSim.
 
-> `sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
+`sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
 
 `cd ~/catkin_ws/src`
 
@@ -41,7 +41,23 @@ Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome 
 
 `cd ~/catkin_ws`
 
-Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que sejam seguidas as instruções de instalação na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
+`catkin_make`
+
+### Testar instalação do UWSim
+
+Para verificar se o UWSim está funcionando, insira `roscore` em um aba do terminal. E em outra aba insira `rosrun uwsim uwsim`.
+
+Se estiver tudo certo e por ser a primeira vez inicializando o simulador, você receberá a seguinte mensagem
+
+`The UWSim data directory (~/.uwsim/data) does not exist. We need to download ~300Mb of data and place it under ~/.uwsim/data. Note this is required to run UWSim.`
+
+Certifique-se de responder com `Y` para baixar os arquivos necessários para rodar o UWSim. Após, encerre o simulador para continuar a instalação dos outros simuladores.
+
+> **Possível problema:** caso você receba a mensagem `[rospack] Error: package 'uwsim' not found`, seu _workspace_ não foi configurado completamente. Para resolver, adicione a linha `source $HOME/catkin_ws/devel/setup.bash` no seu arquivo `~/.bashrc`. Após salvar as mudanças, lembre-se de reabrir o terminal ou digitar `source ~/.bashrc` para aplicar as mudanças.
+
+### UUV Simulator
+
+Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que sejam seguidas as instruções de instalação referentes à versão do ROS que você tenha instalado, na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
 * Certifique-se de que o simulador Gazebo foi instalado, caso seja necessário siga as instruções de instalação do simulador [Gazebo ver7.0](http://gazebosim.org/tutorials?cat=install&tut=install_ubuntu&ver=7.0).
 
 Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucaslongaray/simuladores-netuno) no seu _workspace_ do ROS. E compile no terminal com `catkin make`.
