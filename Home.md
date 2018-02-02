@@ -1,6 +1,6 @@
 # **Welcome to the simuladores-netuno wiki!**
 
-Este pacote contém o conjunto de simuladores robóticos subaquáticos utilizados no projeto Netuno - NAUTEC (C3-FURG). Foi realizado a integração dos simuladores [UWSim](http://www.irs.uji.es/uwsim/), [UUV Simulator](https://github.com/uuvsimulator/uuv_simulator/wiki) ([Gazebo](http://gazebosim.org/)) e o simulador de sonar [GPU Sonar Simulator](https://github.com/romulogcerqueira/sonar_simulation-buildconf). Desenvolvido no Ubuntu 14 com [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu), pode ou não funcionar com Ubuntu 16.
+Este pacote contém o conjunto de simuladores robóticos subaquáticos utilizados no projeto Netuno - NAUTEC (C3-FURG). Foi realizado a integração dos simuladores [UWSim](http://www.irs.uji.es/uwsim/), [UUV Simulator](https://github.com/uuvsimulator/uuv_simulator/wiki) ([Gazebo](http://gazebosim.org/)) e o simulador de sonar [GPU Sonar Simulator](https://github.com/romulogcerqueira/sonar_simulation-buildconf). Roda no sistema operacional Ubuntu com o framework [ROS](wiki.ros.org).
 
 Este conjunto foi desenvolvido para se obter:
 * Simulação física realista do robô na água (Gazebo)
@@ -17,7 +17,25 @@ Bem como a simulação dos sensores:
 
 # **Instalação**
 
-Primeiramente, siga as instruções na página de instalação do [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu) no Ubuntu 14 (ou [ROS Kinetic](http://wiki.ros.org/kinetic/Installation) no Ubuntu 16). É recomendado a instalação completa para _desktop_.
+Primeiramente, siga as instruções na página de instalação do [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu) para o Ubuntu 14.04 LTS, ou [ROS Kinetic](http://wiki.ros.org/kinetic/Installation) para o Ubuntu 16.04 LTS. É recomendado a instalação completa para _desktop_.
+
+Após a instalação, certifique-se de [configurar seu ambiente ROS](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment) e criar seu ROS _Workspace_.
+
+Os próximos passos são instalar UWSim e UUV Simulator.
+
+## UWSim no Ubuntu 14 (ROS Indigo)
+
+...em revisão...
+
+## UWSim no Ubuntu 16 (ROS Kinetic)
+
+Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_.
+
+`sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
+`cd ~/catkin_ws/src`
+`git clone https://github.com/uji-ros-pkg/underwater_simulation.git`
+`rosdep install --from-paths src --ignore-src --rosdistro kinetic -y`
+`cd ~/catkin_ws`
 
 Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que sejam seguidas as instruções de instalação na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
 * Certifique-se de que o simulador Gazebo foi instalado, caso seja necessário siga as instruções de instalação do simulador [Gazebo ver7.0](http://gazebosim.org/tutorials?cat=install&tut=install_ubuntu&ver=7.0).
