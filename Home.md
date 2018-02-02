@@ -17,7 +17,7 @@ Bem como a simulação dos sensores:
 
 # **Instalação**
 
-Primeiramente, siga as instruções na página de instalação do [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu) para o Ubuntu 14.04 LTS, ou [ROS Kinetic](http://wiki.ros.org/kinetic/Installation) para o Ubuntu 16.04 LTS. É recomendado a instalação completa para _desktop_.
+Primeiramente, siga as instruções na página de instalação do [ROS Indigo](http://wiki.ros.org/indigo/Installation/Ubuntu) para o Ubuntu 14.04 LTS, ou [ROS Kinetic](http://wiki.ros.org/kinetic/Installation/Ubuntu) para o Ubuntu 16.04 LTS. É recomendado a instalação completa para _desktop_.
 
 Após a instalação, certifique-se de [configurar seu ambiente ROS e criar seu ROS _Workspace_](http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment).
 
@@ -37,9 +37,9 @@ Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome 
 
 `git clone https://github.com/uji-ros-pkg/underwater_simulation.git`
 
-`rosdep install --from-paths src --ignore-src --rosdistro kinetic -y`
-
 `cd ~/catkin_ws`
+
+`rosdep install --from-paths src --ignore-src --rosdistro kinetic -y`
 
 `catkin_make`
 
