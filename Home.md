@@ -47,24 +47,24 @@ Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome 
 
 Para verificar se o UWSim está funcionando, insira `roscore` em um aba do terminal. E em outra aba insira `rosrun uwsim uwsim`.
 
-Se estiver tudo certo e por ser a primeira vez inicializando o simulador, você receberá a seguinte mensagem
+Se estiver tudo certo e por ser a primeira vez inicializando o simulador, você receberá a seguinte mensagem:
 
-`The UWSim data directory (~/.uwsim/data) does not exist. We need to download ~300Mb of data and place it under ~/.uwsim/data. Note this is required to run UWSim.`
+> The UWSim data directory (~/.uwsim/data) does not exist. We need to download ~300Mb of data and place it under ~/.uwsim/data. Note this is required to run UWSim.
 
 Certifique-se de responder com `Y` para baixar os arquivos necessários para rodar o UWSim. Após, encerre o simulador para continuar a instalação dos outros simuladores.
 
-> **Possível problema:** caso você receba a mensagem `[rospack] Error: package 'uwsim' not found`, seu _workspace_ não foi configurado completamente. Para resolver, adicione a linha `source $HOME/catkin_ws/devel/setup.bash` no seu arquivo `~/.bashrc`. Após salvar as mudanças, lembre-se de reabrir o terminal ou digitar `source ~/.bashrc` para aplicar as mudanças.
+> **Possível problema:** caso você receba a mensagem `[rospack] Error: package 'uwsim' not found`, seu _workspace_ não foi configurado completamente. Provavelmente, não foi adicionada a linha `source $HOME/catkin_ws/devel/setup.bash` no seu arquivo `~/.bashrc`. Adicione-a e após salvar as mudanças, lembre-se de reabrir o terminal ou digitar `source ~/.bashrc` para aplicar as mudanças.
 
 ### UUV Simulator
 
-Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que sejam seguidas as instruções de instalação referentes à versão do ROS que você tenha instalado, na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
+Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que, primeiramente, sejam seguidas as instruções de instalação referentes à versão do ROS que você tenha instalado, na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
 * Certifique-se de que o simulador Gazebo foi instalado, caso seja necessário siga as instruções de instalação do simulador [Gazebo ver7.0](http://gazebosim.org/tutorials?cat=install&tut=install_ubuntu&ver=7.0).
 
+### Outras dependências
+
+O pacote _gpu_sonar_simulator_ pode exigir o pacote qt-build do ROS. Então certifique-se de instalar o pacote [qt-Ros](https://github.com/stonier/qt_ros) no seu _workspace_ antes de mesclar os arquivos deste repositório.
+
 Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucaslongaray/simuladores-netuno) no seu _workspace_ do ROS. E compile no terminal com `catkin make`.
-
-### Possível problema
-
-O pacote _gpu_sonar_simulator_ pode exigir o pacote qt-build do ROS. Para resolver este problema, certifique-se de instalar o pacote [qt-Ros](https://github.com/stonier/qt_ros) no seu _workspace_.
 
 ## Instalação dos cenários
 É necessário instalar os arquivos de cenários em diretórios específicos para cada simulador, pois cada simulador simula o seu próprio ambiente com cenários iguais. Os cenários podem ser copiados manualmente para os devidos destinos ou, também pode-se modificar o _CMakeList.txt_ de cada pacote para que os arquivos sejam copiados automaticamente.
