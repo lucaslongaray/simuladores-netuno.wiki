@@ -23,15 +23,17 @@ Após a instalação, certifique-se de [configurar seu ambiente ROS](http://wiki
 
 Os próximos passos são instalar UWSim e UUV Simulator.
 
-## UWSim no Ubuntu 14 (ROS Indigo)
+### UWSim no Ubuntu 14 (ROS Indigo)
 
 ...em revisão...
 
-## UWSim no Ubuntu 16 (ROS Kinetic)
+### UWSim no Ubuntu 16 (ROS Kinetic)
 
 Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_.
 
-> `sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
+>
+***
+ `sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
 `cd ~/catkin_ws/src`
 `git clone https://github.com/uji-ros-pkg/underwater_simulation.git`
 `rosdep install --from-paths src --ignore-src --rosdistro kinetic -y`
