@@ -31,11 +31,19 @@ Os próximos passos são instalar UWSim e UUV Simulator.
 
 Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_.
 
-`sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks
-cd ~/catkin_ws/src
-git clone https://github.com/uji-ros-pkg/underwater_simulation.git
-rosdep install --from-paths src --ignore-src --rosdistro kinetic -y
-cd ~/catkin_ws`
+`sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
+
+
+`cd ~/catkin_ws/src`
+
+
+`git clone https://github.com/uji-ros-pkg/underwater_simulation.git`
+
+
+`rosdep install --from-paths src --ignore-src --rosdistro kinetic -y`
+
+
+`cd ~/catkin_ws`
 
 Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que sejam seguidas as instruções de instalação na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
 * Certifique-se de que o simulador Gazebo foi instalado, caso seja necessário siga as instruções de instalação do simulador [Gazebo ver7.0](http://gazebosim.org/tutorials?cat=install&tut=install_ubuntu&ver=7.0).
