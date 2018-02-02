@@ -41,7 +41,7 @@ Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome 
 
 `rosdep install --from-paths src --ignore-src --rosdistro kinetic -y`
 
-`catkin_make`
+`catkin_make install`
 
 ### Testar instalação do UWSim
 
