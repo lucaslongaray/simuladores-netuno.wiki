@@ -70,7 +70,7 @@ Este pacote contém arquivos complementares para UUV Simulator se comunicar com 
 
 O pacote _gpu_sonar_simulator_ pode exigir o pacote qt-build do ROS. Então certifique-se de instalar o pacote [qt-Ros](https://github.com/stonier/qt_ros) no seu _workspace_ antes de mesclar os arquivos deste repositório.
 
-Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucaslongaray/simuladores-netuno) nos devidos diretorios de seu _workspace_ do ROS. E compile no terminal com `catkin make`.
+Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucaslongaray/simuladores-netuno) nos devidos diretorios de seu _workspace_ do ROS. E compile no terminal com `catkin_make`.
 
 ## Instalação dos cenários
 É necessário instalar os arquivos de cenários em diretórios específicos para cada simulador, pois cada simulador simula o seu próprio ambiente com cenários iguais. Os cenários podem ser copiados manualmente para os devidos destinos ou, também pode-se modificar o _CMakeList.txt_ de cada pacote para que os arquivos sejam copiados automaticamente.
