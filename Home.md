@@ -25,17 +25,23 @@ Os próximos passos são instalar UWSim e UUV Simulator.
 
 ### UWSim no Ubuntu 14 (ROS Indigo)
 
-...em revisão...
+Em uma aba do terminal, execute o comando abaixo para instalar o UWSim.
+
+`sudo apt-get install ros-indigo-uwsim`
 
 ### UWSim no Ubuntu 16 (ROS Kinetic)
 
-Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_. Siga os comandos abaixo para realizar a instalação do UWSim.
+Siga a série de comandos abaixo para realizar a instalação do UWSim. Este primeiro comando vai instalar as bibliotecas do UWSim:
 
 `sudo apt-get install ros-kinetic-uwsim-bullet ros-kinetic-uwsim-osgocean ros-kinetic-uwsim-osgbullet ros-kinetic-uwsim-osgworks`
+
+Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome de seu _workspace_. Faça o download do repositório oficial do UWSim:
 
 `cd ~/catkin_ws/src`
 
 `git clone https://github.com/uji-ros-pkg/underwater_simulation.git`
+
+Por fim, instale algumas dependências e compile o código do simulador:
 
 `cd ~/catkin_ws`
 
@@ -43,7 +49,7 @@ Caso seu diretório do _workspace_ não seja `~/catkin_ws`, substitua pelo nome 
 
 `catkin_make install`
 
-### Testar instalação do UWSim
+### Testar a instalação do UWSim
 
 Para verificar se o UWSim está funcionando, insira `roscore` em um aba do terminal. E em outra aba insira `rosrun uwsim uwsim`.
 
@@ -58,13 +64,13 @@ Certifique-se de responder com `Y` para baixar os arquivos necessários para rod
 ### UUV Simulator
 
 Este pacote contém arquivos complementares para UUV Simulator se comunicar com os outros simuladores, é necessário que, primeiramente, sejam seguidas as instruções de instalação referentes à versão do ROS que você tenha instalado, na página [UUV Simulator Wiki](https://github.com/uuvsimulator/uuv_simulator/wiki).
-* Certifique-se de que o simulador Gazebo foi instalado, caso seja necessário siga as instruções de instalação do simulador [Gazebo ver7.0](http://gazebosim.org/tutorials?cat=install&tut=install_ubuntu&ver=7.0).
+* Se você tiver o ROS Indigo, é preciso instalar o Gazebo antes de seguir o tutorial de instalação do UUV Simulator. Para instalação do Gazebo, siga as instruções alternativas de instalação _step-by-step_ do simulador [Gazebo ver7.0](http://gazebosim.org/tutorials?cat=install&tut=install_ubuntu&ver=7.0).
 
 ### Outras dependências
 
 O pacote _gpu_sonar_simulator_ pode exigir o pacote qt-build do ROS. Então certifique-se de instalar o pacote [qt-Ros](https://github.com/stonier/qt_ros) no seu _workspace_ antes de mesclar os arquivos deste repositório.
 
-Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucaslongaray/simuladores-netuno) no seu _workspace_ do ROS. E compile no terminal com `catkin make`.
+Finalmente, mescle os arquivos de [simuladores-netuno](https://github.com/lucaslongaray/simuladores-netuno) nos devidos diretorios de seu _workspace_ do ROS. E compile no terminal com `catkin make`.
 
 ## Instalação dos cenários
 É necessário instalar os arquivos de cenários em diretórios específicos para cada simulador, pois cada simulador simula o seu próprio ambiente com cenários iguais. Os cenários podem ser copiados manualmente para os devidos destinos ou, também pode-se modificar o _CMakeList.txt_ de cada pacote para que os arquivos sejam copiados automaticamente.
@@ -74,6 +80,8 @@ Devem ser copiados os arquivos da pasta `underwater_vehicle_dynamics/data` para 
 
 ### Gazebo (UUV Simulator)
 O arquivo `uuv_simulator/uuv_descriptions/worlds/yacht-scene.world` referente ao cenário do Gazebo, precisa ser copiado para `/usr/share/gazebo-7/worlds` (o nome da pasta pode variar de acordo com a versão do Gazebo instalada). Este cenário carrega os modelos `uuv_simulator/uuv_descriptions/world_models/yacht_ocean` e `uuv_simulator/uuv_descriptions/world_models/yacht_scene` que precisam ser copiados para o diretório `~/.gazebo/models`.
+
+É comum o simulador Gazebo demorar a abrir pela primeia vez, pois é necessário fazer o download de alguns _models_.
 
 ## **Exemplo de uso**
 
